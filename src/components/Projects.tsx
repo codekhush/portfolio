@@ -1,15 +1,15 @@
 import { visibleProjects } from "@/data/portfolio";
-import SectionLabel from "./SectionLabel";
+import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import ProjectCard from "./ProjectCard";
 
-export default function Projects() {
+export default function Projects({ num }: { num: string }) {
   if (visibleProjects.length === 0) return null;
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="py-16 sm:py-20">
+    <section id="projects" aria-labelledby="projects-heading" className="py-20 sm:py-28">
       <Reveal>
-        <SectionLabel id="projects" label="projects" title="Projects" />
+        <SectionHeading id="projects" num={num} title="Projects" />
       </Reveal>
       <ul className="grid gap-5 md:grid-cols-2">
         {visibleProjects.map((p, i) => (

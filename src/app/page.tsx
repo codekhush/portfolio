@@ -7,19 +7,29 @@ import Skills from "@/components/Skills";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { visibleProjects } from "@/data/portfolio";
+
+// Section order; numbering skips sections that are hidden (e.g. Projects with no projects).
+const sections = [
+  { key: "about", C: About },
+  { key: "experience", C: Experience },
+  ...(visibleProjects.length ? [{ key: "projects", C: Projects }] : []),
+  { key: "skills", C: Skills },
+  { key: "education", C: Education },
+  { key: "contact", C: Contact },
+];
 
 export default function Home() {
   return (
     <>
       <Nav />
-      <main id="main" className="mx-auto max-w-[880px] px-5 sm:px-8">
+      <main id="main">
         <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Education />
-        <Contact />
+        <div className="mx-auto max-w-[1100px] overflow-x-clip px-5 sm:px-8">
+          {sections.map(({ key, C }, i) => (
+            <C key={key} num={String(i + 1).padStart(2, "0")} />
+          ))}
+        </div>
       </main>
       <Footer />
     </>

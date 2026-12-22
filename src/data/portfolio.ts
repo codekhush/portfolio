@@ -2,7 +2,7 @@
 
 export type Link = { label: string; href: string };
 
-export type Stat = { value: string; label: string };
+export type Stat = { icon: "dealers" | "speed" | "setup" | "years"; value: string; label: string };
 
 export type ExperienceClient = {
   name: string;
@@ -55,36 +55,46 @@ export const profile = {
   summaryHighlight: "Sandra AI (YC F24)", // phrase in the summary shown in brighter text
   status: "Open to roles · Immediate joiner · Pune, India",
   resume: "/Khushal-Khode-Resume.pdf",
+  // Put a portrait in /public and set its path here (e.g. "/khushal.jpg"). Leave empty to show the monogram.
+  photo: "",
   email: "khushalkhode002@gmail.com",
   phone: "+91 7387119578",
   github: "https://github.com/codekhush",
   linkedin: "https://www.linkedin.com/in/khushal-khode-bb4275304",
 };
 
-// Illustrative run of the post-call agent workflow, shown in the hero terminal.
-export type TerminalLine = { kind: "cmd" | "out" | "tool" | "ok"; text: string; meta?: string };
+// "What I do" cards. icon: one of "agent" | "rag" | "backend" (see components/About.tsx).
+export type Service = { icon: "agent" | "rag" | "backend"; title: string; text: string };
 
-export const heroTerminal = {
-  title: "post-call-agent — illustrative run",
-  lines: [
-    { kind: "cmd", text: 'agent.run(call_id="c_8f21")' },
-    { kind: "out", text: "reading transcript", meta: "4m 12s call" },
-    { kind: "out", text: 'outcome → { intent: "test_drive", sentiment: "positive" }' },
-    { kind: "tool", text: "crm.create_lead(customer, vehicle)", meta: "201" },
-    { kind: "tool", text: 'dms.book_appointment("Sat 11:00")', meta: "201" },
-    { kind: "ok", text: "lead saved · appointment booked", meta: "2.4s" },
-  ] satisfies TerminalLine[],
-};
+export const services: Service[] = [
+  {
+    icon: "agent",
+    title: "LLM Agents",
+    text: "Agents that read context, return structured outcomes and call tools to update real systems like CRMs and booking tools.",
+  },
+  {
+    icon: "rag",
+    title: "RAG Pipelines",
+    text: "Retrieval over documents and SQL data with LangChain, embeddings and FAISS, with grounded answers and sources.",
+  },
+  {
+    icon: "backend",
+    title: "Python Backends & Data",
+    text: "FastAPI services, PostgreSQL design and ETL pipelines, Dockerized and deployed on AWS.",
+  },
+];
 
 export const about = {
   paragraphs: [
     "I'm a Python and AI engineer with 3+ years of experience taking ideas from prototype to production. Most of my recent work is on LLM applications: agents that call tools and update real systems, RAG pipelines, and the FastAPI services and PostgreSQL data layer around them.",
     "Before that I worked across classic machine learning and NLP — training and deploying scikit-learn models, fine-tuning BERT, and building data pipelines for clients. I like owning a problem end to end and care about the parts that make AI reliable: clear tool design, evals, retries and good APIs.",
   ],
+  // icon: one of "dealers" | "speed" | "setup" | "years" (see components/Stats.tsx)
   stats: [
-    { value: "400+", label: "dealerships served by the agent platform I work on" },
-    { value: "30%", label: "faster APIs after a PostgreSQL redesign" },
-    { value: "<2 hrs", label: "new-developer setup, down from a day, after Dockerizing services" },
+    { icon: "dealers", value: "400+", label: "Dealerships served by the agent platform" },
+    { icon: "speed", value: "30%", label: "Faster APIs after a PostgreSQL redesign" },
+    { icon: "setup", value: "<2 hrs", label: "New-developer setup, down from a day" },
+    { icon: "years", value: "3+", label: "Years building with Python & AI" },
   ] satisfies Stat[],
 };
 

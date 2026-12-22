@@ -1,37 +1,56 @@
-import { about } from "@/data/portfolio";
-import SectionLabel from "./SectionLabel";
+import { Bot, DatabaseZap, ServerCog } from "lucide-react";
+import { about, services, type Service } from "@/data/portfolio";
+import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
-import Spotlight from "./Spotlight";
+import Stats from "./Stats";
 
-export default function About() {
+const icons: Record<Service["icon"], React.ReactNode> = {
+  agent: <Bot className="h-7 w-7" aria-hidden="true" />,
+  rag: <DatabaseZap className="h-7 w-7" aria-hidden="true" />,
+  backend: <ServerCog className="h-7 w-7" aria-hidden="true" />,
+};
+
+export default function About({ num }: { num: string }) {
   return (
-    <section id="about" aria-labelledby="about-heading" className="py-16 sm:py-20">
+    <section id="about" aria-labelledby="about-heading" className="py-20 sm:py-28">
       <Reveal>
-        <SectionLabel id="about" label="about" title="About" />
-        <div className="space-y-5 text-base leading-relaxed text-muted sm:text-[17px]">
+        <SectionHeading id="about" num={num} title="About Me" ghost="About" />
+      </Reveal>
+
+      <Reveal>
+        <div className="grid gap-5 text-[15px] leading-relaxed text-muted sm:text-base md:grid-cols-2 md:gap-10">
           {about.paragraphs.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
         </div>
       </Reveal>
 
-      {about.stats.length > 0 && (
-        <ul className="mt-12 grid gap-4 sm:grid-cols-3">
-          {about.stats.map((s, i) => (
-            <li key={s.value}>
-              <Reveal delay={i * 0.08} className="h-full">
-                <Spotlight className="group h-full overflow-hidden rounded-xl border border-line bg-card p-5 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-line-strong">
-                  <span className="absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-                  <p className="font-mono text-3xl font-semibold tracking-tight text-fg">
-                    {s.value}
-                  </p>
-                  <p className="mt-2 text-sm leading-snug text-muted">{s.label}</p>
-                </Spotlight>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      )}
+      <h3 className="sr-only">What I do</h3>
+      <ul className="group/cards mt-14 grid gap-5 md:grid-cols-3">
+        {services.map((s, i) => (
+          <li key={s.title}>
+            <Reveal delay={i * 0.08} className="h-full">
+              <div
+                className={`group/card h-full rounded-md p-8 transition-colors duration-300 hover:bg-fill! ${
+                  i === 0 ? "bg-fill group-hover/cards:bg-card" : "bg-card"
+                }`}
+              >
+                <span className="text-white">{icons[s.icon]}</span>
+                <h4 className="mt-6 font-display text-base font-semibold text-white">{s.title}</h4>
+                <p
+                  className={`mt-3 text-sm leading-relaxed transition-colors duration-300 group-hover/card:text-white ${
+                    i === 0 ? "text-white group-hover/cards:text-muted" : "text-muted"
+                  }`}
+                >
+                  {s.text}
+                </p>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+
+      <Stats />
     </section>
   );
 }

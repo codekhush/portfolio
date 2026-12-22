@@ -1,72 +1,86 @@
-import { Download, Mail } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Download, Mail, Phone } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import Button from "./Button";
-import Terminal from "./Terminal";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 
-function highlight(text: string, phrase: string) {
-  const i = phrase ? text.indexOf(phrase) : -1;
-  if (i === -1) return text;
-  return (
-    <>
-      {text.slice(0, i)}
-      <span className="font-medium text-fg">{phrase}</span>
-      {text.slice(i + phrase.length)}
-    </>
-  );
-}
+const socials = [
+  { label: "GitHub", href: profile.github, icon: <GithubIcon className="h-4 w-4" /> },
+  { label: "LinkedIn", href: profile.linkedin, icon: <LinkedinIcon className="h-4 w-4" /> },
+  { label: "Email", href: `mailto:${profile.email}`, icon: <Mail className="h-4 w-4" aria-hidden="true" /> },
+  { label: "Phone", href: `tel:${profile.phone.replace(/\s/g, "")}`, icon: <Phone className="h-4 w-4" aria-hidden="true" /> },
+];
 
 export default function Hero() {
+  const [first, ...rest] = profile.name.split(" ");
+
   return (
-    <section aria-labelledby="hero-heading" className="pb-16 pt-14 sm:pb-24 sm:pt-24">
-      <p className="inline-flex items-start gap-2 rounded-lg border border-line bg-card/80 px-3 py-1.5 font-mono text-xs leading-relaxed text-muted backdrop-blur-sm sm:items-center sm:rounded-full sm:py-1">
-        <span className="relative mt-[0.45em] flex h-2 w-2 shrink-0 sm:mt-0" aria-hidden="true">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-        </span>
-        {profile.status}
-      </p>
-
-      <h1
-        id="hero-heading"
-        className="mt-7 bg-gradient-to-b from-white via-[#ededed] to-[#8a8a8a] bg-clip-text pb-1 text-[2.75rem] font-semibold leading-[1.05] tracking-[-0.035em] text-transparent sm:text-7xl"
-      >
-        {profile.name}
-      </h1>
-      <p className="mt-4 font-mono text-sm text-muted sm:text-[15px]">
-        {profile.title.split(" · ").map((part, i) => (
-          <span key={part}>
-            {i > 0 && <span className="mx-2 text-accent" aria-hidden="true">/</span>}
-            {part}
+    <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-bg-deep">
+      {/* Right-side visual: portrait if provided, otherwise a monogram */}
+      {profile.photo ? (
+        <div className="absolute inset-y-0 right-0 -z-10 w-full md:w-[60%]" aria-hidden="true">
+          <Image src={profile.photo} alt="" fill priority sizes="(min-width: 768px) 60vw, 100vw" className="object-cover object-top opacity-40 md:opacity-90" />
+          <div className="absolute inset-0 bg-gradient-to-r from-bg-deep via-bg-deep/50 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg-deep to-transparent" />
+        </div>
+      ) : (
+        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[55%] items-center justify-center md:flex" aria-hidden="true">
+          <div className="absolute h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(204_74_18/0.22),transparent_65%)]" />
+          <span
+            className="relative select-none font-display text-[19rem] font-extrabold leading-none tracking-tighter text-transparent"
+            style={{ WebkitTextStroke: "1.5px rgb(249 115 22 / 0.35)" }}
+          >
+            KK
           </span>
-        ))}
-      </p>
+        </div>
+      )}
 
-      <p className="mt-7 max-w-[620px] text-[17px] leading-relaxed text-muted sm:text-lg">
-        {highlight(profile.summary, profile.summaryHighlight)}
-      </p>
+      <div className="mx-auto flex min-h-[600px] max-w-[1100px] flex-col justify-center px-5 pb-20 pt-32 sm:min-h-[680px] sm:px-8">
+        <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-accent">Hello, my name is</p>
 
-      <div className="mt-9 flex flex-wrap gap-3">
-        <Button href={profile.resume} download variant="primary">
-          <Download className="h-4 w-4" aria-hidden="true" />
-          Download Resume
-        </Button>
-        <Button href={profile.github} aria-label="GitHub profile (opens in new tab)">
-          <GithubIcon />
-          GitHub
-        </Button>
-        <Button href={profile.linkedin} aria-label="LinkedIn profile (opens in new tab)">
-          <LinkedinIcon />
-          LinkedIn
-        </Button>
-        <Button href={`mailto:${profile.email}`}>
-          <Mail className="h-4 w-4" aria-hidden="true" />
-          Email
-        </Button>
-      </div>
+        <h1 id="hero-heading" className="mt-4 font-display text-[3.4rem] font-bold leading-[0.98] tracking-tight sm:text-[5.5rem]">
+          {first}
+          <br />
+          {rest.join(" ")}
+        </h1>
 
-      <div className="mt-14 sm:mt-16">
-        <Terminal />
+        <p className="mt-6 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white sm:text-[13px]">
+          {profile.title}
+        </p>
+
+        <p className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-muted sm:text-base">{profile.summary}</p>
+
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Button href={profile.resume} download>
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download Resume
+          </Button>
+          <Button href="#contact" variant="dark">
+            Let&apos;s talk
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <ul className="flex gap-3">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  aria-label={s.label}
+                  {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="grid h-10 w-10 place-items-center rounded-full bg-white/[0.06] text-white transition-colors hover:bg-fill"
+                >
+                  {s.icon}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="flex items-center gap-2 text-xs text-muted">
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            {profile.status}
+          </p>
+        </div>
       </div>
     </section>
   );

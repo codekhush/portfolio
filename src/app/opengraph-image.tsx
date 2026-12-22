@@ -15,30 +15,30 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0a0a0a",
+          background: "#1a1a1a",
           padding: "72px 80px",
-          color: "#ededed",
+          color: "#ffffff",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, color: "#10b981", fontFamily: "monospace" }}>
-          {"// portfolio"}
+        <div style={{ display: "flex", fontSize: 26, color: "#f97316", fontWeight: 700, letterSpacing: 4 }}>
+          HELLO, MY NAME IS
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -2 }}>{profile.name}</div>
-          <div style={{ fontSize: 36, color: "#a1a1a1", marginTop: 16 }}>{profile.title}</div>
+          <div style={{ fontSize: 104, fontWeight: 800, letterSpacing: -3, lineHeight: 1 }}>{profile.name}</div>
+          <div style={{ fontSize: 30, color: "#ffffff", marginTop: 24, letterSpacing: 3, textTransform: "uppercase" }}>{profile.title}</div>
         </div>
         <div
           style={{
             display: "flex",
             alignItems: "center",
             fontSize: 26,
-            color: "#a1a1a1",
-            borderTop: "2px solid #1f1f1f",
+            color: "#a3a3a3",
+            borderTop: "2px solid #2c2c2c",
             paddingTop: 28,
           }}
         >
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#10b981", marginRight: 16 }} />
+          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#f97316", marginRight: 16 }} />
           {profile.status}
         </div>
       </div>

@@ -1,7 +1,7 @@
 # Khushal Khode — Portfolio
 
 Personal portfolio of Khushal Khode, AI Engineer (Python, LLM agents, RAG).
-A fast, single-page site with a dark, minimal design.
+A fast, single-page site with a dark charcoal and orange design.
 
 **Live:** _not deployed yet_
 
@@ -10,7 +10,7 @@ A fast, single-page site with a dark, minimal design.
 - Next.js 15 (App Router) + TypeScript
 - Tailwind CSS v4
 - Framer Motion (subtle scroll reveals, disabled under `prefers-reduced-motion`)
-- lucide-react icons, Inter + JetBrains Mono via `next/font`
+- lucide-react icons, Poppins (headings) + Inter (body) via `next/font`
 - No backend: all content lives in `src/data/portfolio.ts`
 
 ## Run locally
@@ -36,6 +36,8 @@ Everything shown on the page comes from **`src/data/portfolio.ts`**.
   - leave `github` / `demo` empty to hide those buttons
   - `hidden: true` keeps it in the file without showing it
 - **Resume:** put the PDF at `public/Khushal-Khode-Resume.pdf`.
+- **Hero photo:** put a portrait in `public/` (e.g. `public/khushal.jpg`) and set `profile.photo` to `"/khushal.jpg"`. Empty shows a "KK" monogram.
+- **"What I do" cards / stats strip:** `services` and `about.stats`.
 - **Site URL** (used for SEO, sitemap and social cards): `site.url`.
 
 ## Structure

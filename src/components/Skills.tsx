@@ -1,25 +1,31 @@
 import { skills } from "@/data/portfolio";
-import SectionLabel from "./SectionLabel";
+import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import { TagList } from "./Tag";
-import Spotlight from "./Spotlight";
 
-export default function Skills() {
+export default function Skills({ num }: { num: string }) {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="py-16 sm:py-20">
+    <section id="skills" aria-labelledby="skills-heading" className="py-20 sm:py-28">
       <Reveal>
-        <SectionLabel id="skills" label="skills" title="Skills" />
+        <SectionHeading id="skills" num={num} title="Skills" />
       </Reveal>
-      <Spotlight className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card/60">
-        {skills.map((g) => (
-          <Reveal key={g.name}>
-            <div className="grid gap-3 p-5 sm:grid-cols-[180px_1fr] sm:gap-6">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-fg/90 sm:pt-1.5">{g.name}</h3>
-              <TagList tags={g.items} label={g.name} />
-            </div>
-          </Reveal>
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.map((g, i) => (
+          <li key={g.name}>
+            <Reveal delay={(i % 3) * 0.06} className="h-full">
+              <div className="h-full rounded-md bg-card p-7 transition-colors duration-300 hover:bg-card-hover">
+                <h3 className="flex items-center gap-3 font-display text-base font-semibold">
+                  <span className="h-4 w-1 rounded-full bg-accent" aria-hidden="true" />
+                  {g.name}
+                </h3>
+                <div className="mt-5">
+                  <TagList tags={g.items} label={g.name} />
+                </div>
+              </div>
+            </Reveal>
+          </li>
         ))}
-      </Spotlight>
+      </ul>
     </section>
   );
 }

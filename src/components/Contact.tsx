@@ -1,46 +1,52 @@
 import { Mail, Phone } from "lucide-react";
 import { contact, profile } from "@/data/portfolio";
-import SectionLabel from "./SectionLabel";
+import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import Button from "./Button";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import Spotlight from "./Spotlight";
 
-export default function Contact() {
+export default function Contact({ num }: { num: string }) {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="py-16 sm:py-24">
+    <section id="contact" aria-labelledby="contact-heading" className="py-20 sm:py-28">
       <Reveal>
-        <SectionLabel id="contact" label="contact" />
-        <Spotlight className="overflow-hidden rounded-2xl border border-line bg-card p-7 sm:p-12">
-          <div
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_65%)]"
+        <SectionHeading id="contact" num={num} title="Contact" />
+      </Reveal>
+      <Reveal>
+        <div className="relative isolate overflow-hidden rounded-md bg-fill px-7 py-12 sm:px-14 sm:py-16">
+          <span
             aria-hidden="true"
-          />
-          <div className="pointer-events-none absolute -top-px right-10 left-10 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" aria-hidden="true" />
-          <h2 id="contact-heading" className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">
-            {contact.heading}
-          </h2>
-          <p className="mt-3 max-w-[560px] text-base leading-relaxed text-muted sm:text-lg">{contact.line}</p>
+            className="pointer-events-none absolute -bottom-10 -right-4 -z-10 select-none font-display text-[9rem] font-extrabold leading-none text-transparent sm:text-[13rem]"
+            style={{ WebkitTextStroke: "1.5px rgb(255 255 255 / 0.18)" }}
+          >
+            Hello
+          </span>
+          <p className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">{contact.heading}</p>
+          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-white sm:text-base">{contact.line}</p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={`mailto:${profile.email}`} variant="primary">
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Button href={`mailto:${profile.email}`} variant="light" className="normal-case! tracking-normal!">
               <Mail className="h-4 w-4" aria-hidden="true" />
               {profile.email}
             </Button>
-            <Button href={`tel:${profile.phone.replace(/\s/g, "")}`}>
+            <Button href={`tel:${profile.phone.replace(/\s/g, "")}`} variant="dark" className="normal-case! tracking-normal!">
               <Phone className="h-4 w-4" aria-hidden="true" />
               {profile.phone}
             </Button>
-            <Button href={profile.linkedin} aria-label="LinkedIn profile (opens in new tab)">
-              <LinkedinIcon />
-              LinkedIn
-            </Button>
-            <Button href={profile.github} aria-label="GitHub profile (opens in new tab)">
-              <GithubIcon />
-              GitHub
-            </Button>
           </div>
-        </Spotlight>
+
+          <ul className="mt-8 flex gap-3">
+            <li>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in new tab)" className="grid h-10 w-10 place-items-center rounded-full bg-black/20 text-white transition-colors hover:bg-black/40">
+                <LinkedinIcon />
+              </a>
+            </li>
+            <li>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in new tab)" className="grid h-10 w-10 place-items-center rounded-full bg-black/20 text-white transition-colors hover:bg-black/40">
+                <GithubIcon />
+              </a>
+            </li>
+          </ul>
+        </div>
       </Reveal>
     </section>
   );
