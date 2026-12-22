@@ -55,7 +55,7 @@ export const profile = {
   summaryHighlight: "Sandra AI (YC F24)", // phrase in the summary shown in brighter text
   status: "Open to roles · Immediate joiner · Pune, India",
   resume: "/Khushal-Khode-Resume.pdf",
-  // Put a portrait in /public and set its path here (e.g. "/khushal.jpg"). Leave empty to show the monogram.
+  // Put a portrait in /public and set its path here (e.g. "/khushal.jpg"). Leave empty for no photo.
   photo: "",
   email: "khushalkhode002@gmail.com",
   phone: "+91 7387119578",

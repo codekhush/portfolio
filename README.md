@@ -36,7 +36,7 @@ Everything shown on the page comes from **`src/data/portfolio.ts`**.
   - leave `github` / `demo` empty to hide those buttons
   - `hidden: true` keeps it in the file without showing it
 - **Resume:** put the PDF at `public/Khushal-Khode-Resume.pdf`.
-- **Hero photo:** put a portrait in `public/` (e.g. `public/khushal.jpg`) and set `profile.photo` to `"/khushal.jpg"`. Empty shows a "KK" monogram.
+- **Hero photo:** put a portrait in `public/` (e.g. `public/khushal.jpg`) and set `profile.photo` to `"/khushal.jpg"`.
 - **"What I do" cards / stats strip:** `services` and `about.stats`.
 - **Site URL** (used for SEO, sitemap and social cards): `site.url`.
 

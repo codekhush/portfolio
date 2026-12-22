@@ -16,22 +16,12 @@ export default function Hero() {
 
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-bg-deep">
-      {/* Right-side visual: portrait if provided, otherwise a monogram */}
-      {profile.photo ? (
+      {/* Right-side portrait, shown only when profile.photo is set */}
+      {profile.photo && (
         <div className="absolute inset-y-0 right-0 -z-10 w-full md:w-[60%]" aria-hidden="true">
           <Image src={profile.photo} alt="" fill priority sizes="(min-width: 768px) 60vw, 100vw" className="object-cover object-top opacity-40 md:opacity-90" />
           <div className="absolute inset-0 bg-gradient-to-r from-bg-deep via-bg-deep/50 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg-deep to-transparent" />
-        </div>
-      ) : (
-        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[55%] items-center justify-center md:flex" aria-hidden="true">
-          <div className="absolute h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(204_74_18/0.22),transparent_65%)]" />
-          <span
-            className="relative select-none font-display text-[19rem] font-extrabold leading-none tracking-tighter text-transparent"
-            style={{ WebkitTextStroke: "1.5px rgb(249 115 22 / 0.35)" }}
-          >
-            KK
-          </span>
         </div>
       )}
 
