@@ -3,7 +3,7 @@
 Personal portfolio of Khushal Khode, AI Engineer (Python, LLM agents, RAG).
 A fast, single-page site with a dark charcoal and orange design.
 
-**Live:** _not deployed yet_
+**Live:** https://khushal-khode.vercel.app
 
 ## Tech stack
 
