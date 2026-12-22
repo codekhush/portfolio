@@ -1,6 +1,6 @@
 export default function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <li className="rounded-md border border-line bg-bg px-2 py-1 font-mono text-xs text-muted">{children}</li>
+    <li className="rounded-md border border-line bg-bg/80 px-2 py-1 font-mono text-xs text-muted transition-colors duration-200 hover:border-accent/40 hover:text-fg">{children}</li>
   );
 }
 

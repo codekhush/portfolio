@@ -61,6 +61,21 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/khushal-khode-bb4275304",
 };
 
+// Illustrative run of the post-call agent workflow, shown in the hero terminal.
+export type TerminalLine = { kind: "cmd" | "out" | "tool" | "ok"; text: string; meta?: string };
+
+export const heroTerminal = {
+  title: "post-call-agent — illustrative run",
+  lines: [
+    { kind: "cmd", text: 'agent.run(call_id="c_8f21")' },
+    { kind: "out", text: "reading transcript", meta: "4m 12s call" },
+    { kind: "out", text: 'outcome → { intent: "test_drive", sentiment: "positive" }' },
+    { kind: "tool", text: "crm.create_lead(customer, vehicle)", meta: "201" },
+    { kind: "tool", text: 'dms.book_appointment("Sat 11:00")', meta: "201" },
+    { kind: "ok", text: "lead saved · appointment booked", meta: "2.4s" },
+  ] satisfies TerminalLine[],
+};
+
 export const about = {
   paragraphs: [
     "I'm a Python and AI engineer with 3+ years of experience taking ideas from prototype to production. Most of my recent work is on LLM applications: agents that call tools and update real systems, RAG pipelines, and the FastAPI services and PostgreSQL data layer around them.",

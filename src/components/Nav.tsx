@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { navItems, profile } from "@/data/portfolio";
 
@@ -51,23 +52,37 @@ export default function Nav() {
     }`;
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${
-        scrolled || open ? "border-line bg-bg/85" : "border-transparent bg-bg/60"
-      }`}
-    >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[880px] items-center justify-between px-5 sm:px-8">
-        <a href="#main" className="font-mono text-sm font-semibold text-fg" onClick={() => setOpen(false)}>
+    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5">
+      <div
+        className={`mx-auto max-w-[912px] rounded-2xl border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${
+          scrolled || open
+            ? "border-line bg-[#0d0d0d]/80 shadow-[0_10px_40px_-15px_rgb(0_0_0/0.9)]"
+            : "border-transparent bg-transparent"
+        }`}
+      >
+      <nav aria-label="Primary" className="flex h-14 items-center justify-between px-4 sm:px-5">
+        <a href="#main" className="flex items-center font-mono text-sm font-semibold text-fg" onClick={() => setOpen(false)}>
+          <span className="mr-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md border border-line bg-card text-[11px] text-fg">
+            K<span className="text-accent">K</span>
+          </span>
           khushal<span className="text-accent">.</span>khode
         </a>
 
         <div className="hidden items-center gap-7 md:flex">
           <ul className="flex items-center gap-6 text-sm">
             {navItems.map((n) => (
-              <li key={n.href}>
+              <li key={n.href} className="relative">
                 <a href={n.href} className={linkClass(n.href)} aria-current={active === n.href.slice(1) ? "true" : undefined}>
                   {n.label}
                 </a>
+                {active === n.href.slice(1) && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute -bottom-[9px] left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-accent shadow-[0_0_8px_2px_rgb(16_185_129/0.6)]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    aria-hidden="true"
+                  />
+                )}
               </li>
             ))}
           </ul>
@@ -104,7 +119,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <ul id="mobile-menu" className="mx-auto max-w-[880px] border-t border-line px-5 py-3 md:hidden">
+        <ul id="mobile-menu" className="border-t border-line px-4 py-2 md:hidden">
           {navItems.map((n) => (
             <li key={n.href}>
               <a
@@ -118,6 +133,7 @@ export default function Nav() {
           ))}
         </ul>
       )}
+      </div>
     </header>
   );
 }

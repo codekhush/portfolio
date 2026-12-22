@@ -2,6 +2,7 @@ import { ArrowUpRight, Briefcase } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { GithubIcon } from "./BrandIcons";
 import { TagList } from "./Tag";
+import Spotlight from "./Spotlight";
 
 const linkClass =
   "inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent";
@@ -10,7 +11,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   const { title, description, highlights, tags, github, demo, workProject } = project;
 
   return (
-    <article className="flex h-full flex-col rounded-xl border border-line bg-card p-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-line-strong">
+    <Spotlight as="article" className="flex h-full flex-col rounded-xl border border-line bg-card p-6 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-line-strong">
       <h3 className="text-lg font-semibold text-fg">{title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{description}</p>
 
@@ -50,6 +51,6 @@ export default function ProjectCard({ project }: { project: Project }) {
           </a>
         )}
       </div>
-    </article>
+    </Spotlight>
   );
 }
