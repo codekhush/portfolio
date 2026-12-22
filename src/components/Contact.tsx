@@ -12,7 +12,7 @@ export default function Contact({ num }: { num: string }) {
         <SectionHeading id="contact" num={num} title="Contact" />
       </Reveal>
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-md bg-fill px-7 py-12 sm:px-14 sm:py-16">
+        <div className="bg-orange-grad relative isolate overflow-hidden rounded-md px-7 py-12 sm:px-14 sm:py-16">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-10 -right-4 -z-10 select-none font-display text-[9rem] font-extrabold leading-none text-transparent sm:text-[13rem]"
@@ -20,6 +20,7 @@ export default function Contact({ num }: { num: string }) {
           >
             Hello
           </span>
+          <span className="pointer-events-none absolute -right-20 -top-28 -z-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgb(251_191_36/0.28),transparent_65%)]" aria-hidden="true" />
           <p className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">{contact.heading}</p>
           <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-white sm:text-base">{contact.line}</p>
 

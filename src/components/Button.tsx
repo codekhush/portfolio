@@ -9,7 +9,7 @@ const base =
 const sizes = { sm: "px-4 py-2.5 text-[11px]", md: "px-6 py-3.5 text-xs" };
 
 const variants = {
-  primary: "bg-fill text-white hover:bg-fill-hover",
+  primary: "bg-orange-grad text-white shadow-[0_8px_24px_-10px_rgb(204_74_18/0.8)] hover:brightness-110",
   dark: "bg-card text-white hover:bg-card-hover",
   light: "bg-white text-[#1a1a1a] hover:bg-white/90",
 };

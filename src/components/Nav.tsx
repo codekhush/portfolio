@@ -82,7 +82,7 @@ export default function Nav() {
           <a
             href={profile.resume}
             download
-            className="rounded-md bg-fill px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-fill-hover"
+            className="bg-orange-grad rounded-md px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-wider text-white transition-[filter] hover:brightness-110"
           >
             Resume
           </a>

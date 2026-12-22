@@ -13,7 +13,7 @@ export default function Stats() {
   if (about.stats.length === 0) return null;
   return (
     <Reveal>
-      <ul className="mt-12 grid grid-cols-2 gap-y-10 rounded-md bg-card px-4 py-10 md:grid-cols-4 md:py-12">
+      <ul className="relative mt-12 grid grid-cols-2 gap-y-10 overflow-hidden rounded-md bg-[linear-gradient(180deg,#262019_0%,#222222_70%)] px-4 py-10 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,rgb(249_115_22/0.7),transparent)] md:grid-cols-4 md:py-12">
         {about.stats.map((s) => (
           <li key={s.label} className="flex flex-col items-center px-2 text-center">
             <span className="text-accent">{icons[s.icon]}</span>

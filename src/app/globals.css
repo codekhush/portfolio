@@ -60,3 +60,78 @@ section[id] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Gradients ---------- */
+
+/* Orange fill surfaces: both stops keep white text above 4.5:1 */
+.bg-orange-grad {
+  background-image: linear-gradient(135deg, #cc4a12 0%, #b23d0c 55%, #8f2f08 100%);
+}
+
+/* Hero aurora: soft drifting warm glows on the right */
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-aurora span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  will-change: transform;
+}
+.hero-aurora .a1 {
+  width: 560px;
+  height: 560px;
+  right: -120px;
+  top: 40px;
+  background: radial-gradient(circle, rgb(204 74 18 / 0.55), transparent 65%);
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+.hero-aurora .a2 {
+  width: 420px;
+  height: 420px;
+  right: 22%;
+  top: 260px;
+  background: radial-gradient(circle, rgb(249 115 22 / 0.28), transparent 65%);
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+.hero-aurora .a3 {
+  width: 360px;
+  height: 360px;
+  right: 6%;
+  top: -140px;
+  background: radial-gradient(circle, rgb(251 191 36 / 0.16), transparent 65%);
+  animation: drift1 26s ease-in-out infinite alternate-reverse;
+}
+/* fine diagonal beam lines */
+.hero-aurora .beams {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 46px,
+    rgb(255 255 255 / 0.025) 46px 47px
+  );
+  mask-image: radial-gradient(ellipse 60% 70% at 78% 45%, black, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 78% 45%, black, transparent 75%);
+}
+@keyframes drift1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-60px, 40px) scale(1.12); }
+}
+@keyframes drift2 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(50px, -50px) scale(0.9); }
+}
+@media (max-width: 767px) {
+  .hero-aurora .a1 { width: 380px; height: 380px; right: -160px; top: 20px; }
+  .hero-aurora .a2 { display: none; }
+}
+
+/* Thin orange gradient rule */
+.grad-line {
+  background-image: linear-gradient(90deg, transparent, rgb(249 115 22 / 0.7), transparent);
+}

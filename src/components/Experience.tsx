@@ -41,14 +41,16 @@ export default function Experience({ num }: { num: string }) {
           return (
             <li key={job.company}>
               <Reveal>
-                <article className="grid gap-6 rounded-md bg-card p-6 sm:p-9 md:grid-cols-[230px_1fr] md:gap-10">
+                <article className="relative grid gap-6 overflow-hidden rounded-md bg-card p-6 sm:p-9 md:grid-cols-[230px_1fr] md:gap-10">
+                  {current && <span className="grad-line pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden="true" />}
+                  {current && <span className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(204_74_18/0.16),transparent_70%)]" aria-hidden="true" />}
                   <div>
                     <p className="font-display text-xs font-semibold uppercase tracking-wider text-accent">{job.period}</p>
                     <h3 className="mt-3 font-display text-xl font-bold">{job.company}</h3>
                     <p className="mt-1 text-sm text-muted">{job.role}</p>
                     <p className="mt-1 text-sm text-muted">{job.location}</p>
                     {current && (
-                      <span className="mt-4 inline-flex items-center gap-2 rounded bg-fill px-2.5 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-white">
+                      <span className="bg-orange-grad mt-4 inline-flex items-center gap-2 rounded px-2.5 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-white">
                         <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
                         Current
                       </span>

@@ -31,10 +31,14 @@ export default function About({ num }: { num: string }) {
           <li key={s.title}>
             <Reveal delay={i * 0.08} className="h-full">
               <div
-                className={`group/card h-full rounded-md p-8 transition-colors duration-300 hover:bg-fill! ${
-                  i === 0 ? "bg-fill group-hover/cards:bg-card" : "bg-card"
-                }`}
+                className={`group/card relative isolate h-full overflow-hidden rounded-md bg-card p-8`}
               >
+                <span
+                  className={`bg-orange-grad absolute inset-0 -z-10 transition-opacity duration-300 group-hover/card:opacity-100! ${
+                    i === 0 ? "opacity-100 group-hover/cards:opacity-0" : "opacity-0"
+                  }`}
+                  aria-hidden="true"
+                />
                 <span className="text-white">{icons[s.icon]}</span>
                 <h4 className="mt-6 font-display text-base font-semibold text-white">{s.title}</h4>
                 <p

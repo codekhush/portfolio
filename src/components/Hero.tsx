@@ -15,7 +15,15 @@ export default function Hero() {
   const [first, ...rest] = profile.name.split(" ");
 
   return (
-    <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-bg-deep">
+    <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#121212_0%,#171310_100%)]">
+      <div className="hero-aurora" aria-hidden="true">
+        <span className="a1" />
+        <span className="a2" />
+        <span className="a3" />
+        <div className="beams" />
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-bg" aria-hidden="true" />
+
       {/* Right-side portrait, shown only when profile.photo is set */}
       {profile.photo && (
         <div className="absolute inset-y-0 right-0 -z-10 w-full md:w-[60%]" aria-hidden="true">
@@ -31,7 +39,7 @@ export default function Hero() {
         <h1 id="hero-heading" className="mt-4 font-display text-[3.4rem] font-bold leading-[0.98] tracking-tight sm:text-[5.5rem]">
           {first}
           <br />
-          {rest.join(" ")}
+          <span className="bg-gradient-to-r from-white via-[#ffd9c2] to-[#fb923c] bg-clip-text text-transparent">{rest.join(" ")}</span>
         </h1>
 
         <p className="mt-6 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white sm:text-[13px]">
